@@ -2,20 +2,20 @@
   "name": "impicciato",
   "version": "0.1.0",
   "private": true,
-  "devDependencies": {
-    "animate.css": "^3.5.2",
-    "react-router": "^2.8.1",
-    "react-scripts": "0.6.1"
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test src/helpers/wordDifficulty.test.js src/theme/theme.test.js src/helpers/heroPath.test.js src/audio/sfx.test.js"
   },
   "dependencies": {
     "react": "^15.3.2",
     "react-addons-css-transition-group": "^15.3.2",
-    "react-dom": "^15.3.2"
+    "react-dom": "^15.3.2",
+    "react-router": "^2.8.1"
   },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test --env=jsdom",
-    "eject": "react-scripts eject"
+  "devDependencies": {
+    "vite": "^7.1.7"
   }
 }

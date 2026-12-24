@@ -1,0 +1,23 @@
+.home-copy,
+.home-record,
+.score-now {
+  color: var(--muted);
+  margin: 0 0 18px;
+  font-size: var(--copy-size);
+  line-height: 1.6;
+}
+.home-record { margin-top: 18px; color: var(--accent); }
+.record-box {
+  margin: 0 0 22px;
+  padding: 14px 10px;
+  border: var(--border) solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: var(--copy-size);
+  line-height: 1.6;
+}
+.record-box strong { color: var(--accent); }
+.blink { animation: blink 1.1s steps(2, end) infinite; }
+
+.screen-home h1,
+.screen-over h1 { text-shadow: var(--title-shadow); }

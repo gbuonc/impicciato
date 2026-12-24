@@ -1,0 +1,59 @@
+:root[data-theme='arcade'] {
+  --page-bg:
+    radial-gradient(circle at 18% 12%, #3a1d78 0%, transparent 36%),
+    radial-gradient(circle at 86% 18%, #123a78 0%, transparent 32%),
+    radial-gradient(circle at 50% 100%, #5a1848 0%, transparent 40%),
+    #090614;
+  --overlay:
+    linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+  --bg: #12082a;
+  --panel: #1c1144;
+  --ink: #fff7d6;
+  --muted: #b7a6e8;
+  --accent: #ffe14a;
+  --accent-2: #3df0ff;
+  --danger: #ff4fa3;
+  --category: #ff8a3d;
+  --line: #6d5cff;
+  --shadow: #070414;
+  --bezel: #ff4fa3;
+  --btn-bg: #24165a;
+  --btn-primary-bg: #ffe14a;
+  --btn-primary-ink: #2a1248;
+  --help-bg: #3a1658;
+  --help-ink: #ffe14a;
+  --letter-bg: #100a2c;
+  --letter-border: #3df0ff;
+  --keyboard-bg: #160d38;
+  --key-active: #2a1a62;
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'Press Start 2P', monospace;
+  --case: uppercase;
+  --radius: 0;
+  --letter-radius: 0;
+  --border: 4px;
+  --frame: 8px;
+  --pixelated: pixelated;
+  --body-size: 0.7rem;
+  --title-size: clamp(1.05rem, 4.8vw, 1.7rem);
+  --title-weight: 400;
+  --btn-size: 0.62rem;
+  --eyebrow-size: 0.52rem;
+  --chip-size: 0.48rem;
+  --copy-size: 0.52rem;
+  --hud-size: 0.85rem;
+  --label-size: 0.48rem;
+  --lives-size: 0.7rem;
+  --letter-size: clamp(0.62rem, 3.2vw, 0.95rem);
+  --key-size: clamp(0.55rem, 2.6vw, 0.72rem);
+  --notice-size: clamp(0.8rem, 5vw, 1.2rem);
+  --btn-shadow: 4px 4px 0 #070414;
+  --frame-shadow: 0 0 0 4px #3df0ff, 12px 12px 0 #05030c;
+  --title-shadow: 4px 4px 0 #070414;
+  --notice-shadow: 4px 4px 0 #070414;
+}
+
+:root[data-theme='arcade'] #root::before {
+  background-size: 8px 8px;
+}

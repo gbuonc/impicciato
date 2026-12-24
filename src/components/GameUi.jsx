@@ -4,7 +4,10 @@ import Level from '../components/stateless/Level';
 import Lives from '../components/stateless/Lives';
 import Keyboard from '../components/stateless/Keyboard';
 import WordLetters from '../components/stateless/WordLetters';
+import Hero from '../components/stateless/Hero';
 import { Link } from 'react-router';
+import { getStoredTheme } from '../theme/theme.js';
+import { playSfx } from '../audio/sfx.js';
 
 const GameUi= React.createClass({
    getInitialState(){
@@ -48,9 +51,12 @@ const GameUi= React.createClass({
       });
       if(points) this.props.addPoints(lettersFound, points);
       if(!lettersFound){
+        playSfx('miss');
         if('vibrate' in navigator) navigator.vibrate([150,150,300]);
         this.setState({doShake:true});
         this.props.loseLife();
+      } else if (points) {
+        playSfx(lettersFound > 1 ? 'combo' : 'correct');
       }
    },
    triggerHelp(){
@@ -58,6 +64,7 @@ const GameUi= React.createClass({
          return !letter.visible;
       }).map((letter)=>letter.value);
       if(letters.length >0){
+         playSfx('help');
          const randomLetter = letters[Math.floor(Math.random()*letters.length)];
          this.inputLetter(randomLetter, 0);
          this.props.updateHelp(-1)
@@ -70,6 +77,7 @@ const GameUi= React.createClass({
       }
    },
    render(){
+      const arcade = getStoredTheme() === 'arcade';
       return(
          <div className="gameWrapper">
             <div className="game-header">
@@ -82,19 +90,20 @@ const GameUi= React.createClass({
             <div className="game-area">
                <div className="ui-wrapper">
                   <div className="word-wrapper">
-                     <WordLetters doShake={this.state.doShake}
-                        removeShake={this.removeShake}
-                        hiddenWord={this.state.hiddenWord}
-                        lastInputLetter={this.state.lastInputLetter}
-                     />
+                     <div className="word-stage">
+                        {arcade ? <Hero hiddenWord={this.state.hiddenWord} lives={this.props.lives} /> : null}
+                        <WordLetters doShake={this.state.doShake}
+                           removeShake={this.removeShake}
+                           hiddenWord={this.state.hiddenWord}
+                           lastInputLetter={this.state.lastInputLetter}
+                        />
+                     </div>
                      <div className="category">{this.props.category}</div>
                   </div>
-                  {/* {this.props.word} */}
                   <Keyboard inputLetter={this.inputLetter} disabledLetter={this.state.lastInputLetter}/>
                </div>
             </div>
             <div className="game-footer">
-               {/* <a className="btn" onClick={()=>this.props.nextLevel()}>Next Level</a> */}
                <Link className="btn" to={'/'}>Home</Link>
                <button className="btn help-btn" onClick={()=>this.triggerHelp()} disabled={this.props.helps === 0}>Aiuto<small>({this.props.helps})</small></button>
             </div>

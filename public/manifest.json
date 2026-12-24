@@ -2,14 +2,14 @@
   "name": "L'Impicciato",
   "short_name": "L'Impicciato",
   "start_url": "/",
-  "scope":"/",
+  "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#e55006",
-  "background_color": "#FAF1E0",
+  "theme_color": "#ff4fa3",
+  "background_color": "#12082a",
   "icons": [
     {
-      "src": "/public/icon.png",
+      "src": "/icon.png",
       "sizes": "512x512",
       "type": "image/png"
     }

@@ -1,0 +1,53 @@
+.score-enter { transition: transform 180ms steps(4, end); transform: translateY(-100%); }
+.score-enter-active { transform: translateY(0); }
+.score-leave { transition: transform 180ms steps(4, end); transform: translateY(0); }
+.score-leave-active { transform: translateY(100%); }
+
+strong.level-enter { transition: transform 220ms steps(4, end); left: 50%; transform: translate(-50%, -100%); }
+strong.level-enter-active { left: 50%; transform: translate(-50%, 0); }
+strong.level-leave { transition: transform 220ms steps(4, end); left: 50%; transform: translate(-50%, 0); }
+strong.level-leave-active { left: 50%; transform: translate(-50%, 100%); }
+
+.letter.zoom { animation: pixel-pop 220ms steps(3, end); }
+.letter.is-revealed.animated { animation: pixel-reveal 280ms steps(4, end); }
+.anim-wrapper.is-shake { animation: pixel-shake 280ms steps(4, end); }
+
+.keyboard > button:active { transform: translate(2px, 2px); background: var(--key-active); color: var(--accent); }
+
+.notification-content { animation: notice-pop 1.4s steps(6, end) both; }
+.bounceIn { animation: notice-pop 0.8s steps(5, end) both; }
+
+@keyframes pixel-pop {
+  0% { transform: scale(1.4); opacity: 0.2; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes pixel-reveal {
+  0% { transform: translateY(-6px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+@keyframes pixel-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  50% { transform: translateX(6px); }
+  75% { transform: translateX(-4px); }
+}
+@keyframes notice-pop {
+  0% { opacity: 0; transform: scale(0.6); }
+  20% { opacity: 1; transform: scale(1.08); }
+  70% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.92); }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .letter.zoom,
+  .letter.is-revealed.animated,
+  .anim-wrapper.is-shake,
+  .notification-content,
+  .bounceIn,
+  .blink {
+    animation: none;
+  }
+}

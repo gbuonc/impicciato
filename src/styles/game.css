@@ -1,0 +1,190 @@
+.gameWrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: min(520px, 100%);
+  height: min(860px, calc(100vh - 24px));
+  text-align: center;
+  background: var(--bg);
+  border: var(--frame) solid var(--bezel);
+  border-radius: var(--radius);
+  box-shadow: var(--frame-shadow);
+  position: relative;
+  overflow: hidden;
+}
+.game-header, .game-footer {
+  padding: 8px 0;
+  margin: 0;
+}
+.game-header { min-height: 10vh; }
+.game-footer { min-height: 0; }
+.game-header-content {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 10px 0;
+}
+.game-header-content > div { width: 33%; }
+.score { text-align: left; display: block; }
+.score-wrapper, .level-wrapper { display: block; }
+.score-wrapper .abs,
+.level-wrapper .abs,
+.lives-wrapper .abs {
+  width: 100%;
+  height: 2.2rem;
+  position: relative;
+  margin-bottom: -0.2rem;
+  overflow: hidden;
+}
+.score-wrapper strong,
+.level-wrapper strong {
+  display: block;
+  position: absolute;
+  top: 0;
+  font-family: var(--font-display);
+  font-size: var(--hud-size);
+  color: var(--accent);
+}
+.level-wrapper strong {
+  left: 50%;
+  transform: translate(-50%, 0);
+  color: var(--accent-2);
+}
+.score-wrapper > span,
+.level-wrapper > span,
+.lives-wrapper > span {
+  display: block;
+  font-size: var(--label-size);
+  color: var(--muted);
+}
+.lives { text-align: right; }
+.lives-wrapper strong {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  color: var(--danger);
+  font-size: var(--lives-size);
+  letter-spacing: -0.04em;
+  max-width: 100%;
+  overflow: hidden;
+}
+.game-area { overflow: hidden; z-index: 2; flex: 1; display: flex; }
+.game-area .ui-wrapper { width: 100%; }
+.ui-wrapper {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+  justify-content: space-around;
+}
+.word-wrapper {
+  background: var(--panel);
+  padding: 12px 8px 14px;
+  width: 100%;
+  min-height: 22vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-top: var(--border) solid var(--line);
+  border-bottom: var(--border) solid var(--line);
+}
+.word-stage {
+  position: relative;
+  width: 100%;
+}
+.hero-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+.hero {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 48px;
+  height: 64px;
+  background: url('/sprites/hero.png') no-repeat;
+  background-size: 384px 64px;
+  image-rendering: pixelated;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+:root[data-theme='arcade'] .word-stage {
+  padding-top: 68px;
+}
+.word-wrapper .anim-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding: 0 6px;
+}
+.letter {
+  font-family: var(--font-display);
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 52px;
+  margin: 0;
+  border: var(--border) solid var(--letter-border);
+  border-radius: var(--letter-radius);
+  background: var(--letter-bg);
+  line-height: 1.7em;
+  font-size: var(--letter-size);
+  text-align: center;
+  color: var(--accent);
+  box-shadow: var(--btn-shadow);
+}
+.letter.is-hidden { color: var(--muted); }
+.category {
+  font-size: var(--label-size);
+  color: var(--category);
+  margin-top: 10px;
+}
+.keyboard {
+  border-top: var(--border) solid var(--line);
+  border-bottom: var(--border) solid var(--line);
+  background: var(--keyboard-bg);
+  flex-shrink: 0;
+}
+.keyboard > button {
+  font-family: var(--font-display);
+  color: var(--ink);
+  padding: 1.1vh 0;
+  width: 20%;
+  margin: 0;
+  font-size: var(--key-size);
+  line-height: 1.2;
+  border: 0;
+  background: none;
+}
+.keyboard > button:disabled {
+  opacity: 0.28;
+  color: var(--muted);
+}
+.game-footer {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px;
+  flex-shrink: 0;
+}
+.notification-content {
+  font-family: var(--font-display);
+  font-size: var(--notice-size);
+  position: absolute;
+  text-align: center;
+  left: 0;
+  width: 100%;
+  top: 42%;
+  color: var(--accent);
+  text-shadow: var(--notice-shadow);
+  pointer-events: none;
+  z-index: 5;
+}
+.notice-combo, .notice-level { color: var(--accent-2); }
+.notice-newLife { color: var(--danger); }

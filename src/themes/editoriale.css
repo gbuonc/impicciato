@@ -1,0 +1,55 @@
+:root[data-theme='editoriale'] {
+  --page-bg: #efe7d8;
+  --overlay: transparent;
+  --bg: #f7f1e6;
+  --panel: #fffaf1;
+  --ink: #1d1914;
+  --muted: #6f675c;
+  --accent: #9c2f2f;
+  --accent-2: #9c2f2f;
+  --danger: #9c2f2f;
+  --category: #9c2f2f;
+  --line: #d8cbb8;
+  --shadow: transparent;
+  --bezel: #1d1914;
+  --btn-bg: #fffaf1;
+  --btn-primary-bg: #9c2f2f;
+  --btn-primary-ink: #fffaf1;
+  --help-bg: #fffaf1;
+  --help-ink: #9c2f2f;
+  --letter-bg: #fffaf1;
+  --letter-border: #1d1914;
+  --keyboard-bg: #f7f1e6;
+  --key-active: #efe7d8;
+  --font-display: 'Libre Baskerville', serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --case: none;
+  --radius: 0;
+  --letter-radius: 0;
+  --border: 1px;
+  --frame: 1px;
+  --pixelated: auto;
+  --body-size: 1.05rem;
+  --title-size: clamp(2rem, 8vw, 3rem);
+  --title-weight: 700;
+  --btn-size: 1.05rem;
+  --eyebrow-size: 0.85rem;
+  --chip-size: 0.9rem;
+  --copy-size: 1rem;
+  --hud-size: 1.6rem;
+  --label-size: 0.85rem;
+  --lives-size: 1rem;
+  --letter-size: clamp(1.1rem, 5vw, 1.6rem);
+  --key-size: clamp(1.1rem, 4.5vw, 1.4rem);
+  --notice-size: clamp(1.4rem, 6vw, 2rem);
+  --btn-shadow: none;
+  --frame-shadow: none;
+  --title-shadow: none;
+  --notice-shadow: none;
+}
+
+:root[data-theme='editoriale'] h1,
+:root[data-theme='editoriale'] .letter,
+:root[data-theme='editoriale'] .keyboard > button {
+  letter-spacing: 0.02em;
+}
