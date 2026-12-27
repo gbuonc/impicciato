@@ -118,6 +118,9 @@ body {
   background: var(--overlay);
   z-index: 20;
 }
+#nl-badge-frame {
+  display: none !important;
+}
 a { color: currentColor; text-decoration: none; }
 h1 {
   font-family: var(--font-display);
